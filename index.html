@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interest Calculator</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="shortcut icon" type="shortcuticon" href="images/icon.png">
+</head>
+<body>
+  <div class="container">
+  <div class="login-left">
+
+     <div class="logo-container">
+      <img src="images/logo.png" alt="Company Logo">
+    </div>
+
+    <h2>Welcome</h2>
+    <p>Use your username and password</p>
+    <form id="loginForm" class="loginForm">
+      <div id="error-message"></div>
+      <input type="text" placeholder="Username" id="username" name="username" autocomplete="off" required>
+      <input type="password" placeholder="Password" id="password" name="password" autocomplete="off" required>
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="js/login.js"></script>
+<script>localStorage.clear();</script>
+</body>
+</html>

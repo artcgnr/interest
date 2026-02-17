@@ -1,0 +1,180 @@
+.report {
+    width: 100%;
+    overflow: auto;
+    max-height: 420px; 
+}
+
+.report table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.report th,
+.report td {
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+.report th {
+    font-size: 12px;
+    padding: 7px;
+    background-color: #062f64;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.report td {
+    font-size: 13px;
+    padding: 5px;
+    font-weight: 500;
+}
+
+.report tbody tr:nth-child(even) {
+    background-color: #0b479649;
+}
+
+.report::-webkit-scrollbar {
+    width: 8px;
+}
+
+.report::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 4px;
+}
+
+.report::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+.report .delete_btn{
+    padding: 2px 5px;
+    font-weight: bold;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: rgb(151, 2, 2);
+    transition: background 0.3s ease;
+}
+
+.report .delete_btn:hover{
+    transform: scale(1.1);
+    background-color: rgb(216, 3, 3);
+}
+
+.confirm_popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm_popup .messge_sec {
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 8px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-family: Arial, sans-serif;
+    animation: fadeInScale 0.3s ease;
+}
+
+.confirm_popup h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #333;
+    border-bottom: 2px #333 solid;
+}
+
+.confirm_popup p {
+    margin: 0 0 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.confirm_btn {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.confirm_btn button {
+    padding: 8px 30px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#confirmYes {
+    background-color: #d9534f;
+    color: #fff;
+}
+
+#confirmYes:hover {
+    background-color: #c9302c;
+    transform: scale(1.1);
+}
+
+#confirmNo {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+#confirmNo:hover {
+    background-color: #5a6268;
+    transform: scale(1.1);
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* all branch total loding*/
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.178);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3; 
+  border-top: 8px solid #062f64; 
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+/* Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+

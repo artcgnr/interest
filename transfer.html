@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interest Calculator</title>
+  <link rel="stylesheet" href="css/cal.css" />
+  <link rel="shortcut icon" type="shortcuticon" href="images/icon.png">
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <ul>
+      <li><a href="home"><img src="images/home.png" alt="">Home</a></li>
+      <li><a href="collection"><img src="images/collect.png" alt="">Collection</a></li>
+      <li><a href="collection_report"><img src="images/report.png" alt="">Report</a></li>
+      <li><a href="transfer"><img src="images/transfer.png" alt="">Transfer</a></li>
+      <li><a href="balance"><img src="images/balance.png" alt="">Balance</a></li>
+      <li id="balancelink"><a href="all_bal"><img src="images/cost.png" alt="">Cost center</a></li>
+      <li id="settingsLink"><a href="setings"><img src="images/setting.png" alt="">Settings</a></li>
+    </ul>
+    <ul class="logout">
+      <li>
+        <a href="./"><img src="images/out.png" alt="">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <nav>
+    <div class="logo">
+      <h3>Interest Calculator</h3>
+    </div>
+    <ul>
+      <img src="images/user.png" alt="usericon">
+      <p id="branchNamehid"></p>
+      <input type="hidden" id="hidbranchName">
+    </ul>
+  </nav>
+  <div class="main_container">
+    <div class="title">
+      <h2>Cash Transfer</h2>
+      <div id="messageContainer"></div>
+    </div>
+
+    <form id="transfer_form">
+      <div class="main_form-fields">
+        <div class="input_section">
+          <div class="input-box" style="gap: 40px;">
+            <label for="date">Date:</label>
+            <input type="date" id="tr_date" />
+          </div>
+          <div class="input-box" style="gap: 15px;">
+            <label for="account">Account:</label>
+            <select id="account" name="account" required style="width: 65%;">
+              <option value="Headoffice(interbranch)">Headoffice (interbranch)</option>
+            </select>
+          </div>
+
+          <div class="input-box" style="gap: 20px;">
+            <label for="amount">Amount:</label>
+            <input type="number" id="tr_amount" required autocomplete="off" />
+          </div>
+
+          <div class="input-box">
+            <label for="narration">Narration:</label>
+            <input type="text" id="tr_naration" required autocomplete="off" />
+          </div>
+
+          <div class="sub_btn_tr">
+            <button type="submit" class="save" id="save_btn">Save</button>
+            <button type="reset" class="clear">Clear</button>
+            <!--
+            <button type="submit" class="update" id="update_btn">Update</button>
+            <button type="submit" class="delete" id="delete_btn">Delete</button>
+          -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- <div class="optput" id="transfer_report">
+    <table>
+      <thead>
+        <tr>
+          <td>Date</td>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>dd/mm/yyyy</td>
+          <td>123.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div> -->
+  </div>
+  <script type="module" src="js/transfer.js"></script>
+</body>
+
+</html>

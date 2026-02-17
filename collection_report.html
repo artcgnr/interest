@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interest Calculator</title>
+  <link rel="stylesheet" href="css/cal.css" />
+  <link rel="stylesheet" href="css/report.css" />
+  <link rel="shortcut icon" type="shortcuticon" href="images/icon.png">
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <ul>
+      <li><a href="home"><img src="images/home.png" alt="">Home</a></li>
+      <li><a href="collection"><img src="images/collect.png" alt="">Collection</a></li>
+      <li><a href="collection_report"><img src="images/report.png" alt="">Report</a></li>
+      <li><a href="transfer"><img src="images/transfer.png" alt="">Transfer</a></li>
+      <li><a href="balance"><img src="images/balance.png" alt="">Balance</a></li>
+      <li id="balancelink"><a href="all_bal"><img src="images/cost.png" alt="">Cost center</a></li>
+      <li id="settingsLink"><a href="setings"><img src="images/setting.png" alt="">Settings</a></li>
+    </ul>
+    <ul class="logout">
+      <li>
+        <a href="./"><img src="images/out.png" alt="">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <nav>
+    <div class="logo">
+      <h3>Interest Calculator</h3>
+    </div>
+    <ul>
+      <img src="images/user.png" alt="usericon">
+      <p id="branchNamehid"></p>
+      <input type="hidden" id="hidbranchName">
+    </ul>
+  </nav>
+
+  <div class="main_container">
+    <div class="title">
+      <h2>Interest Report</h2>
+      <div id="messageContainer"></div>
+    </div>
+
+    <div class="filter_feld">
+      <div class="input-box">
+        <label for="fromdate">From: </label>
+        <input type="date" id="fromdate">
+      </div>
+
+      <div class="input-box">
+        <label for="todate">To: </label>
+        <input type="date" id="todate">
+      </div>
+
+      <div class="input-box" id="branchname">
+        <label for="brName">Branch</label>
+        <select id="brName" required></select>
+      </div>
+
+      <div class="btn-display">
+        <button class="display" title="Show data">Display</button>
+      </div>
+    </div>
+
+    <div class="report" id="report_table">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Loandate</th>
+            <th>PledgeNo</th>
+            <th>Scheme</th>
+            <th>Int paidupto</th>
+            <th>Int Upto</th>
+            <th>Days</th>
+            <th>Int rates</th>
+            <th>Interest</th>
+            <th>Discount</th>
+            <th>Received</th>
+            <th id="remark_tbl">Remarks</th>
+            <th id="dlt_th_btn"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <td colspan="12">No data Found</td>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!--popup message section----------------------------------------------->
+  <div class="confirm_popup" id="confirmModal">
+    <div class="messge_sec">
+      <h4>Interest Report</h4>
+      <p>Are you sure you want to delete this record?</p>
+      <div class="confirm_btn">
+        <button id="confirmYes" style="margin-right:10px;">Yes</button>
+        <button id="confirmNo">No</button>
+      </div>
+    </div>
+  </div>
+  <!------------------------------------------------------>
+
+  <script type="module" src="js/report.js"></script>
+</body>
+
+</html>

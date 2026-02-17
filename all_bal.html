@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Balance</title>
+  <link rel="stylesheet" href="css/cal.css" />
+  <link rel="stylesheet" href="css/report.css" />
+  <link rel="shortcut icon" type="shortcuticon" href="images/icon.png">
+</head>
+
+<body>
+  <div class="sidebar">
+    <ul>
+      <li><a href="home"><img src="images/home.png" alt="">Home</a></li>
+      <li><a href="collection"><img src="images/collect.png" alt="">Collection</a></li>
+      <li><a href="collection_report"><img src="images/report.png" alt="">Report</a></li>
+      <li><a href="transfer"><img src="images/transfer.png" alt="">Transfer</a></li>
+      <li><a href="balance"><img src="images/balance.png" alt="">Balance</a></li>
+      <li id="balancelink"><a href="all_bal"><img src="images/cost.png" alt="">Cost center</a></li>
+      <li id="settingsLink"><a href="setings.html"><img src="images/setting.png" alt="">Settings</a></li>
+    </ul>
+    <ul class="logout">
+      <li><a href="./"><img src="images/out.png" alt="">Logout</a></li>
+    </ul>
+  </div>
+  <nav>
+    <div class="logo">
+      <h3>Interest Calculator</h3>
+    </div>
+    <ul>
+      <img src="images/user.png" alt="usericon">
+      <p id="branchNamehid"></p>
+      <input type="hidden" id="hidbranchName">
+    </ul>
+  </nav>
+  <div class="main_container">
+    <div class="title">
+      <h2>Branch Balance</h2>
+      <div id="messageContainer"></div>
+    </div>
+
+    <div class="filter_feld">
+      <div class="input-box">
+        <label for="fromdate">From:</label>
+        <input type="date" id="fromdate">
+      </div>
+      <div class="input-box">
+        <label for="todate">To:</label>
+        <input type="date" id="todate">
+      </div>
+      <div class="input-box">
+        <label for="account">Account:</label>
+        <select id="account" required style="width: 150px;">
+          <option value="Cash">Cash</option>
+          <option value="Headoffice(interbranch)">Headoffice</option>
+          <option value="Renewal">Renewal</option>
+        </select>
+      </div>
+      <div class="input-box">
+        <label for="mode">Display Mode:</label>
+        <select id="mode" required style="width: 80px;">
+          <option value="1">Full</option>
+          <option value="2">Transfer</option>
+        </select>
+      </div>
+      <div class="btn-display">
+        <button class="display" id="totalBalanceBtn" title="Show all balances">Display</button>
+      </div>
+      <div class="btn-functions">
+        <button id="exportExcelBtn" title="Export to excel"><img src="images/export.png" alt="export"></button>
+        <button id="printBtn" title="Print"><img src="images/print.png" alt="print"></button>
+      </div>
+    </div>
+    <div class="report" id="report_table">
+      <table id="balanceTable">
+        <thead>
+          <tr>
+            <th style="width: 70px;">Sl No.</th>
+            <th style="width: 50%;">Branch</th>
+            <th style="text-align:right;">Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"> </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="spinner" class="spinner-overlay" style="display: none;">
+    <div class="spinner"></div>
+  </div>
+  <script type="module" src="js/allbal.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</body>
+
+</html>
